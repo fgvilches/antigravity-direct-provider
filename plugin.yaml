@@ -1,0 +1,20 @@
+name: antigravity
+manifest_version: 2
+version: 1.0.0
+kind: model-provider
+description: >-
+  Google Antigravity as a normal Hermes provider: runs the official agy CLI over ACP,
+  lists the account's live models (Gemini 4, Claude 5.5, …) in the /model picker, and
+  serves them through --provider antigravity. Sign-in stays with `agy login`.
+author: Felipe González
+license: MIT
+homepage: https://github.com/fgvilches/antigravity-direct-provider
+repository: https://github.com/fgvilches/antigravity-direct-provider
+tags: [antigravity, agy, acp, provider, quota]
+platforms:
+  - linux
+  - macos
+requires_hermes: ">=0.21.0"
+external_dependencies:
+  - command: agy
+capabilities: []

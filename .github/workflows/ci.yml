@@ -1,0 +1,20 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      # Smoke check only. The suite imports Hermes' own tree (providers / agent) and the
+      # validator needs the hermes CLI; a bare runner has neither, so scripts/verify.sh
+      # warns and skips them — this job stays green WITHOUT running the suite. Run
+      # ./scripts/verify.sh on a machine with Hermes installed for the real check.
+      - run: bash scripts/verify.sh
